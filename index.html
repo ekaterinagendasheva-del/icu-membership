@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Членство ICU — Международный союз коучей Казахстана</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & base ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:    #1A5C38;
+  --navy-d:  #0F2318;
+  --navy-l:  #226444;
+  --accent:  #2E9E6B;
+  --accent-l:#3DB87C;
+  --gold:    #C9A84C;
+  --gold-l:  #E2C068;
+  --gold-bg: #F5E6C8;
+  --gold-d:  #9A7A30;
+  --white:   #FFFFFF;
+  --off:     #F4FAF6;
+  --gray:    #5A7067;
+  --gray-l:  #E8F2EC;
+  --error:   #DC2626;
+  --success: #16A34A;
+  --radius:  14px;
+  --shadow:  0 4px 32px rgba(15,35,24,.22);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--navy-d);
+  color:var(--navy);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── Hero header ── */
+.hero{
+  background:linear-gradient(160deg, var(--navy-d) 0%, var(--navy) 60%, #1A7A48 100%);
+  padding:60px 24px 80px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,.18) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(201,168,76,.15);
+  border:1px solid rgba(201,168,76,.35);
+  border-radius:100px;
+  padding:6px 18px;
+  font-size:12px;font-weight:600;letter-spacing:.08em;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:28px;
+}
+.hero-badge span{width:6px;height:6px;background:var(--gold);border-radius:50%;display:inline-block}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:700;color:var(--white);
+  line-height:1.2;margin-bottom:12px;
+}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-sub{
+  font-size:clamp(.95rem,2vw,1.1rem);
+  color:rgba(255,255,255,.65);
+  max-width:560px;margin:0 auto 40px;
+  line-height:1.7;
+}
+/* Progress steps */
+.steps{
+  display:flex;align-items:center;justify-content:center;
+  gap:0;max-width:480px;margin:0 auto;
+}
+.step{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  flex:1;position:relative;
+}
+.step:not(:last-child)::after{
+  content:'';position:absolute;top:18px;left:calc(50% + 22px);
+  right:calc(-50% + 22px);height:2px;
+  background:rgba(201,168,76,.25);z-index:0;
+}
+.step.done:not(:last-child)::after{background:var(--gold)}
+.step-num{
+  width:36px;height:36px;border-radius:50%;
+  border:2px solid rgba(201,168,76,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:600;color:rgba(255,255,255,.4);
+  background:transparent;position:relative;z-index:1;
+  transition:.3s;
+}
+.step.active .step-num{
+  border-color:var(--gold);color:var(--gold);
+  background:rgba(201,168,76,.12);
+  box-shadow:0 0 0 4px rgba(201,168,76,.15);
+}
+.step.done .step-num{
+  border-color:var(--gold);background:var(--gold);color:var(--navy-d);
+}
+.step-done-icon{display:none}
+.step.done .step-done-icon{display:block}
+.step.done .step-num-txt{display:none}
+.step-label{font-size:11px;font-weight:500;color:rgba(255,255,255,.4);text-align:center;white-space:nowrap}
+.step.active .step-label{color:var(--gold)}
+.step.done .step-label{color:rgba(255,255,255,.6)}
+
+/* ── Card shell ── */
+.shell{max-width:780px;margin:-40px auto 0;padding:0 16px 80px;position:relative;z-index:2}
+.card{
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+/* ── Form panels ── */
+.panel{display:none;animation:fadeUp .4s ease}
+.panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.panel-header{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-l) 100%);
+  padding:28px 36px 24px;
+  border-bottom:3px solid var(--gold);
+}
+.panel-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.45rem;font-weight:600;
+  color:var(--white);margin-bottom:4px;
+}
+.panel-header p{font-size:.875rem;color:rgba(255,255,255,.6);line-height:1.5}
+.panel-num{
+  display:inline-block;
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;
+}
+
+.panel-body{padding:32px 36px}
+
+/* ── Form fields ── */
+.field-group{
+  display:grid;gap:20px;
+  grid-template-columns:1fr;
+  margin-bottom:0;
+}
+.field-group.cols2{grid-template-columns:1fr 1fr}
+.field-group.cols3{grid-template-columns:1fr 1fr 1fr}
+
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{
+  font-size:.8rem;font-weight:600;
+  color:var(--navy);letter-spacing:.03em;text-transform:uppercase;
+}
+.field label .req{color:var(--gold);margin-left:2px}
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  padding:13px 16px;
+  border:1.5px solid var(--gray-l);
+  border-radius:10px;
+  font-family:'Inter',sans-serif;
+  font-size:.95rem;color:var(--navy);
+  background:var(--off);
+  transition:.2s;
+  outline:none;
+  -webkit-appearance:none;appearance:none;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  border-color:var(--gold);
+  background:var(--white);
+  box-shadow:0 0 0 3px rgba(201,168,76,.12);
+}
+.field input.err,
+.field select.err,
+.field textarea.err{border-color:var(--error)}
+.field textarea{resize:vertical;min-height:90px}
+.field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231A5C38' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  padding-right:38px;
+  cursor:pointer;
+}
+.field-hint{font-size:.78rem;color:var(--gray);margin-top:2px}
+.field-err{font-size:.78rem;color:var(--error);display:none}
+.field.has-err .field-err{display:block}
+.field.has-err label{color:var(--error)}
+
+/* Phone prefix */
+.input-prefix{
+  display:flex;align-items:center;
+  border:1.5px solid var(--gray-l);border-radius:10px;
+  background:var(--off);overflow:hidden;transition:.2s;
+}
+.input-prefix:focus-within{
+  border-color:var(--gold);background:var(--white);
+  box-shadow:0 0 0 3px rgba(201,168,76,.12);
+}
+.input-prefix span{
+  padding:13px 14px;font-size:.95rem;color:var(--gray);
+  border-right:1.5px solid var(--gray-l);white-space:nowrap;
+  background:var(--gray-l);font-weight:500;
+}
+.input-prefix input{
+  border:none!important;border-radius:0!important;
+  box-shadow:none!important;background:transparent!important;
+  flex:1;padding:13px 14px;
+}
+.input-prefix input:focus{border:none;box-shadow:none}
+
+/* Qualification cards */
+.qual-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qual-card{
+  border:2px solid var(--gray-l);border-radius:12px;
+  padding:18px 16px;cursor:pointer;
+  transition:.2s;position:relative;
+  background:var(--off);
+}
+.qual-card:hover{border-color:var(--gold-d);background:var(--gold-bg)}
+.qual-card input[type=radio]{
+  position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;
+}
+.qual-card.selected{
+  border-color:var(--gold);background:var(--gold-bg);
+  box-shadow:0 0 0 3px rgba(201,168,76,.18);
+}
+.qual-card .qc-icon{font-size:1.8rem;margin-bottom:8px}
+.qual-card .qc-level{
+  display:inline-block;font-size:.7rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gold-d);background:rgba(201,168,76,.15);
+  border-radius:4px;padding:2px 8px;margin-bottom:6px;
+}
+.qual-card .qc-title{font-weight:700;font-size:.95rem;color:var(--navy);margin-bottom:4px}
+.qual-card .qc-desc{font-size:.78rem;color:var(--gray);line-height:1.4}
+
+/* Divider */
+.divider{
+  border:none;height:1px;
+  background:var(--gray-l);
+  margin:28px 0;
+}
+
+/* Section label */
+.sec-label{
+  font-size:.72rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gold-d);
+  margin-bottom:14px;padding-bottom:6px;
+  border-bottom:2px solid var(--gold-bg);
+}
+
+/* Upload area */
+.upload-area{
+  border:2px dashed var(--gray-l);border-radius:10px;
+  padding:24px;text-align:center;cursor:pointer;
+  transition:.2s;background:var(--off);
+  position:relative;
+}
+.upload-area:hover{border-color:var(--gold);background:var(--gold-bg)}
+.upload-area input{
+  position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;
+}
+.upload-icon{font-size:1.8rem;margin-bottom:6px;color:var(--gold)}
+.upload-area p{font-size:.85rem;color:var(--gray)}
+.upload-area strong{color:var(--navy)}
+.file-list{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.file-item{
+  display:flex;align-items:center;gap:8px;
+  background:var(--white);border-radius:8px;padding:8px 12px;
+  border:1px solid var(--gray-l);font-size:.82rem;color:var(--navy);
+}
+.file-item button{
+  margin-left:auto;background:none;border:none;cursor:pointer;
+  color:var(--gray);font-size:1rem;line-height:1;padding:2px;
+}
+
+/* Consent */
+.consent-box{
+  background:var(--off);border:1px solid var(--gray-l);
+  border-radius:10px;padding:16px;margin-top:4px;
+}
+.consent-box label{
+  display:flex;align-items:flex-start;gap:12px;cursor:pointer;
+  text-transform:none;font-size:.875rem;color:var(--navy);
+  font-weight:400;letter-spacing:0;line-height:1.5;
+}
+.consent-box input[type=checkbox]{
+  width:18px;height:18px;flex-shrink:0;margin-top:1px;
+  accent-color:var(--gold);cursor:pointer;
+}
+.consent-box a{color:var(--gold-d);text-decoration:underline;cursor:pointer}
+
+/* ── Modal ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(10,16,30,.75);
+  backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--white);
+  border-radius:16px;
+  box-shadow:0 24px 80px rgba(0,0,0,.45);
+  width:100%;max-width:720px;
+  max-height:90vh;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  transform:translateY(24px);
+  transition:transform .3s;
+}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-head{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-l) 100%);
+  padding:22px 28px;
+  border-bottom:3px solid var(--gold);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  flex-shrink:0;
+}
+.modal-head h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;font-weight:700;color:var(--white);
+  line-height:1.3;
+}
+.modal-head p{font-size:.8rem;color:rgba(255,255,255,.6);margin-top:3px}
+.modal-close{
+  background:rgba(255,255,255,.12);border:none;border-radius:8px;
+  width:34px;height:34px;flex-shrink:0;cursor:pointer;color:var(--white);
+  font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  transition:.2s;
+}
+.modal-close:hover{background:rgba(255,255,255,.22)}
+.modal-body{
+  overflow-y:auto;padding:28px 32px;
+  font-family:'Inter',sans-serif;font-size:.88rem;color:var(--navy);
+  line-height:1.75;
+  flex:1;
+}
+.modal-body h4{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;color:var(--navy);
+  margin:20px 0 6px;
+  padding-bottom:4px;
+  border-bottom:2px solid var(--gold-bg);
+}
+.modal-body h4:first-child{margin-top:0}
+.modal-body p{margin-bottom:8px}
+.modal-body ol,.modal-body ul{padding-left:1.4em;margin-bottom:8px}
+.modal-body li{margin-bottom:4px}
+.modal-body .law-ref{
+  background:var(--gold-bg);border-left:3px solid var(--gold);
+  border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;
+  font-size:.82rem;color:var(--navy);
+}
+.modal-body strong{font-weight:600}
+.modal-body .field-blank{
+  display:inline-block;min-width:180px;
+  border-bottom:1.5px solid var(--navy);margin:0 4px;
+}
+.modal-foot{
+  padding:16px 28px;border-top:1px solid var(--gray-l);
+  background:var(--off);flex-shrink:0;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;
+}
+.modal-foot p{font-size:.78rem;color:var(--gray);line-height:1.4;flex:1}
+.btn-accept{
+  padding:12px 28px;border-radius:10px;border:none;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:var(--navy-d);font-family:'Inter',sans-serif;
+  font-size:.9rem;font-weight:700;cursor:pointer;
+  white-space:nowrap;
+  box-shadow:0 4px 14px rgba(201,168,76,.3);transition:.2s;
+}
+.btn-accept:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(201,168,76,.4)}
+
+/* ── Navigation buttons ── */
+.nav-row{
+  display:flex;align-items:center;gap:12px;
+  padding:24px 36px;
+  border-top:1px solid var(--gray-l);
+  background:var(--off);
+}
+.btn-back{
+  padding:13px 24px;border-radius:10px;
+  border:1.5px solid var(--gray-l);
+  background:var(--white);color:var(--gray);
+  font-family:'Inter',sans-serif;font-size:.9rem;font-weight:500;
+  cursor:pointer;transition:.2s;
+}
+.btn-back:hover{border-color:var(--navy);color:var(--navy)}
+.btn-next{
+  margin-left:auto;
+  padding:14px 32px;border-radius:10px;border:none;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-l) 100%);
+  color:var(--navy-d);
+  font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;
+  cursor:pointer;letter-spacing:.02em;
+  transition:.2s;box-shadow:0 4px 16px rgba(201,168,76,.3);
+}
+.btn-next:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.4)}
+.btn-next:active{transform:translateY(0)}
+
+/* ── Payment panel ── */
+.pay-panel{padding:36px;text-align:center}
+.pay-panel h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:700;color:var(--navy);
+  margin-bottom:8px;
+}
+.pay-panel .sub{font-size:.95rem;color:var(--gray);margin-bottom:32px;line-height:1.6}
+
+.pay-options{display:grid;gap:16px}
+
+.pay-card{
+  border:2px solid var(--gray-l);border-radius:14px;
+  padding:24px;transition:.2s;
+  background:var(--off);
+}
+.pay-card:hover{border-color:var(--gold);background:var(--gold-bg)}
+
+.pay-card .pay-icon{font-size:2rem;margin-bottom:10px}
+.pay-card h3{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.pay-card p{font-size:.82rem;color:var(--gray);margin-bottom:16px;line-height:1.5}
+
+.btn-kaspi{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;
+  padding:16px 24px;border-radius:12px;border:none;
+  background:linear-gradient(135deg,#F14635 0%,#E8341F 100%);
+  color:var(--white);font-family:'Inter',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;
+  text-decoration:none;
+  transition:.2s;box-shadow:0 4px 16px rgba(241,70,53,.3);
+  letter-spacing:.01em;
+}
+.btn-kaspi:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(241,70,53,.4)}
+.btn-kaspi svg{flex-shrink:0}
+
+.btn-wa{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;
+  padding:16px 24px;border-radius:12px;border:none;
+  background:linear-gradient(135deg,#25D366 0%,#128C7E 100%);
+  color:var(--white);font-family:'Inter',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;
+  text-decoration:none;
+  transition:.2s;box-shadow:0 4px 16px rgba(37,211,102,.25);
+}
+.btn-wa:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,211,102,.35)}
+
+.btn-submit-final{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;
+  padding:18px 24px;border-radius:12px;border:none;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--accent) 100%);
+  color:var(--white);font-family:'Inter',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;
+  text-decoration:none;
+  transition:.2s;box-shadow:0 4px 16px rgba(26,92,56,.35);
+  margin-top:8px;
+}
+.btn-submit-final:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,92,56,.45)}
+
+.amount-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--gold-bg),rgba(201,168,76,.15));
+  border:1px solid rgba(201,168,76,.4);
+  border-radius:100px;padding:8px 20px;
+  font-size:1.1rem;font-weight:700;color:var(--navy);
+  margin-bottom:24px;
+}
+.amount-badge span{font-size:.8rem;color:var(--gray);font-weight:400}
+
+.pay-note{
+  font-size:.78rem;color:var(--gray);margin-top:12px;line-height:1.5;
+  display:flex;align-items:flex-start;gap:6px;
+}
+.pay-note::before{content:'ℹ️';flex-shrink:0}
+
+/* ── Success screen ── */
+.success-screen{
+  padding:60px 36px;text-align:center;display:none;
+}
+.success-screen.active{display:block;animation:fadeUp .5s ease}
+.success-icon{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;margin:0 auto 24px;
+  box-shadow:0 8px 32px rgba(201,168,76,.3);
+}
+.success-screen h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:700;color:var(--navy);
+  margin-bottom:12px;
+}
+.success-screen p{font-size:.95rem;color:var(--gray);line-height:1.7;max-width:480px;margin:0 auto 32px}
+.next-steps{
+  display:flex;flex-direction:column;gap:10px;
+  max-width:400px;margin:0 auto 32px;text-align:left;
+}
+.next-step{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--off);border-radius:10px;padding:14px;
+  border:1px solid var(--gray-l);
+}
+.ns-num{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--navy);color:var(--gold);
+  font-size:.75rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ns-text{font-size:.85rem;color:var(--navy);line-height:1.5}
+.ns-text strong{color:var(--navy);display:block;margin-bottom:2px}
+
+/* ── Sticky footer bar ── */
+.sticky-help{
+  position:fixed;bottom:24px;right:24px;z-index:100;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+}
+.help-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 18px;border-radius:100px;border:none;
+  font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;
+  cursor:pointer;text-decoration:none;
+  transition:.2s;box-shadow:0 4px 20px rgba(0,0,0,.25);
+  white-space:nowrap;
+}
+.help-btn.wa{
+  background:#25D366;color:var(--white);
+}
+.help-btn.wa:hover{background:#20C55E;transform:translateY(-2px)}
+.help-tooltip{
+  background:var(--navy);color:var(--white);
+  border-radius:8px;padding:8px 14px;font-size:.8rem;
+  max-width:220px;text-align:center;line-height:1.4;
+  display:none;
+}
+.sticky-help:hover .help-tooltip{display:block;animation:fadeUp .2s ease}
+
+/* ── Info sidebar ── */
+.info-strip{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-l) 100%);
+  padding:20px 36px;
+  display:flex;align-items:center;gap:20px;
+  flex-wrap:wrap;
+}
+.info-item{display:flex;align-items:center;gap:10px;flex:1;min-width:160px}
+.info-icon{font-size:1.3rem}
+.info-text strong{display:block;font-size:.8rem;font-weight:600;color:var(--gold)}
+.info-text span{font-size:.78rem;color:rgba(255,255,255,.6)}
+
+/* ── Responsive ── */
+@media(max-width:640px){
+  .panel-body,.panel-header,.nav-row,.pay-panel{padding-left:20px;padding-right:20px}
+  .field-group.cols2,.field-group.cols3{grid-template-columns:1fr}
+  .qual-grid{grid-template-columns:1fr}
+  .hero{padding:48px 20px 70px}
+  .steps{max-width:360px}
+  .step-label{font-size:10px}
+  .info-strip{padding:16px 20px;gap:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-badge">
+    <span></span>International Coaching Union Kazakhstan<span></span>
+  </div>
+  <h1>Вступление в <em>Членство ICU</em></h1>
+  <p class="hero-sub">Заполните карточку коуча — и станьте частью крупнейшего профессионального сообщества коучей Казахстана</p>
+
+  <div class="steps" id="stepsBar">
+    <div class="step active" id="s1">
+      <div class="step-num">
+        <span class="step-num-txt">1</span>
+        <svg class="step-done-icon" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3.5 3.5 5.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="step-label">Данные</div>
+    </div>
+    <div class="step" id="s2">
+      <div class="step-num">
+        <span class="step-num-txt">2</span>
+        <svg class="step-done-icon" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3.5 3.5 5.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="step-label">Квалификация</div>
+    </div>
+    <div class="step" id="s3">
+      <div class="step-num">
+        <span class="step-num-txt">3</span>
+        <svg class="step-done-icon" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3.5 3.5 5.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="step-label">Документы</div>
+    </div>
+    <div class="step" id="s4">
+      <div class="step-num"><span class="step-num-txt">4</span></div>
+      <div class="step-label">Оплата</div>
+    </div>
+  </div>
+</header>
+
+<!-- ── MAIN CARD ── -->
+<main class="shell">
+<div class="card" id="mainCard">
+
+  <!-- Info strip -->
+  <div class="info-strip">
+    <div class="info-item">
+      <span class="info-icon">🎓</span>
+      <div class="info-text">
+        <strong>Профстандарт</strong>
+        <span>Приказ МТ РК № 409, 2025</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">🌍</span>
+      <div class="info-text">
+        <strong>ICU International</strong>
+        <span>Международный реестр коучей</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">🔒</span>
+      <div class="info-text">
+        <strong>Данные защищены</strong>
+        <span>Закон РК № 94-V, 2013</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ PANEL 1: Личные данные ════ -->
+  <div class="panel active" id="panel1">
+    <div class="panel-header">
+      <div class="panel-num">Шаг 1 из 4</div>
+      <h2>Персональные данные</h2>
+      <p>Заполните ваши личные данные — они войдут в официальный Реестр коучей ICU</p>
+    </div>
+    <div class="panel-body">
+
+      <div class="sec-label">ФИО</div>
+      <div class="field-group cols3">
+        <div class="field" id="f-surname">
+          <label>Фамилия <span class="req">*</span></label>
+          <input type="text" id="surname" placeholder="Иванова" autocomplete="family-name">
+          <span class="field-err">Укажите фамилию</span>
+        </div>
+        <div class="field" id="f-name">
+          <label>Имя <span class="req">*</span></label>
+          <input type="text" id="name" placeholder="Айгерим" autocomplete="given-name">
+          <span class="field-err">Укажите имя</span>
+        </div>
+        <div class="field">
+          <label>Отчество</label>
+          <input type="text" id="patronym" placeholder="Сериковна (если есть)" autocomplete="additional-name">
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div class="sec-label">Контактная информация</div>
+      <div class="field-group cols2">
+        <div class="field" id="f-phone">
+          <label>Телефон / WhatsApp <span class="req">*</span></label>
+          <div class="input-prefix">
+            <span>+7</span>
+            <input type="tel" id="phone" placeholder="777 123 45 67" maxlength="12">
+          </div>
+          <span class="field-err">Укажите номер телефона</span>
+        </div>
+        <div class="field" id="f-email">
+          <label>E-mail <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="coach@mail.kz" autocomplete="email">
+          <span class="field-err">Укажите корректный e-mail</span>
+        </div>
+      </div>
+      <div class="field-group cols2">
+        <div class="field">
+          <label>Город</label>
+          <select id="city">
+            <option value="">— Выберите город —</option>
+            <option>Алматы</option>
+            <option>Астана</option>
+            <option>Шымкент</option>
+            <option>Актобе</option>
+            <option>Атырау</option>
+            <option>Павлодар</option>
+            <option>Усть-Каменогорск</option>
+            <option>Актау</option>
+            <option>Кaraganda / Қарағанды</option>
+            <option>Другой</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ИИН</label>
+          <input type="text" id="iin" placeholder="123456789012" maxlength="12" pattern="\d{12}">
+          <span class="field-hint">12 цифр — используется только для реестра</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div class="sec-label">Образование</div>
+      <div class="field-group cols2">
+        <div class="field">
+          <label>Уровень образования <span class="req">*</span></label>
+          <select id="edu-level" required>
+            <option value="">— Выберите —</option>
+            <option>Высшее (бакалавриат)</option>
+            <option>Высшее (специалитет)</option>
+            <option>Высшее (магистратура)</option>
+            <option>Высшее (MBA)</option>
+            <option>Высшее (докторантура / PhD)</option>
+            <option>Среднее профессиональное</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Специальность / Направление</label>
+          <input type="text" id="edu-spec" placeholder="Психология, менеджмент…">
+        </div>
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <div style="font-size:.82rem;color:var(--gray)">* — обязательные поля</div>
+      <button class="btn-next" onclick="goNext(1)">Далее →</button>
+    </div>
+  </div>
+
+  <!-- ════ PANEL 2: Квалификация ════ -->
+  <div class="panel" id="panel2">
+    <div class="panel-header">
+      <div class="panel-num">Шаг 2 из 4</div>
+      <h2>Профессиональная квалификация</h2>
+      <p>На основании профессионального стандарта «Коучинговая деятельность», Приказ МТ РК № 409</p>
+    </div>
+    <div class="panel-body">
+
+      <div class="sec-label">Уровень квалификации ICU <span style="color:var(--error);font-size:.9em">*</span></div>
+      <div class="qual-grid" id="qualGrid">
+        <label class="qual-card" id="qc-prof">
+          <input type="radio" name="qualification" value="professional" onchange="selectQual(this)">
+          <div class="qc-icon">🏅</div>
+          <div class="qc-level">5 уровень ОРК</div>
+          <div class="qc-title">Professional Coach ICU</div>
+          <div class="qc-desc">Индивидуальные коуч-сессии, работа с целями клиента, применение коучинговых инструментов</div>
+        </label>
+        <label class="qual-card" id="qc-mast">
+          <input type="radio" name="qualification" value="master" onchange="selectQual(this)">
+          <div class="qc-icon">🏆</div>
+          <div class="qc-level">6 уровень ОРК</div>
+          <div class="qc-title">Master Coach ICU</div>
+          <div class="qc-desc">Супервизия коучей, разработка программ, наставничество, экспертная деятельность</div>
+        </label>
+      </div>
+      <div class="field-err" id="qual-err" style="display:none;margin-top:8px">Выберите уровень квалификации</div>
+
+      <hr class="divider">
+      <div class="sec-label">Специализация</div>
+      <div class="field-group">
+        <div class="field" id="f-spec">
+          <label>Область деятельности / Специализация <span class="req">*</span></label>
+          <input type="text" id="specialization" placeholder="Лайф-коуч, бизнес-коуч, карьерный коуч, трансформационный коуч…">
+          <span class="field-hint">Укажите вашу специализацию так, как она будет отображаться в Реестре</span>
+          <span class="field-err">Укажите специализацию</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div class="sec-label">Сертификат ICU</div>
+      <div class="field-group cols2">
+        <div class="field">
+          <label>Номер сертификата</label>
+          <input type="text" id="cert-num" placeholder="10875PMC">
+          <span class="field-hint">Если уже имеется — укажите</span>
+        </div>
+        <div class="field">
+          <label>Дата выдачи</label>
+          <input type="date" id="cert-date">
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div class="sec-label">Часы подготовки</div>
+      <div class="field-group cols2">
+        <div class="field">
+          <label>Часов обучения коучингу</label>
+          <input type="number" id="hours-study" placeholder="120" min="0" max="99999">
+          <span class="field-hint">Минимум 120 ч. для Professional Coach</span>
+        </div>
+        <div class="field">
+          <label>Часов практики коучинга</label>
+          <input type="number" id="hours-practice" placeholder="500" min="0" max="99999">
+          <span class="field-hint">Минимум 500 ч. для Professional Coach</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div class="sec-label">Дополнительно</div>
+      <div class="field-group">
+        <div class="field">
+          <label>О себе / Дополнительные квалификации</label>
+          <textarea id="about" placeholder="Расскажите о вашем опыте, дополнительных сертификатах, тренингах — это войдёт в вашу страницу профиля…" rows="3"></textarea>
+        </div>
+      </div>
+
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="goBack(2)">← Назад</button>
+      <button class="btn-next" onclick="goNext(2)">Далее →</button>
+    </div>
+  </div>
+
+  <!-- ════ PANEL 3: Документы ════ -->
+  <div class="panel" id="panel3">
+    <div class="panel-header">
+      <div class="panel-num">Шаг 3 из 4</div>
+      <h2>Документы</h2>
+      <p>Прикрепите копии необходимых документов для верификации</p>
+    </div>
+    <div class="panel-body">
+
+      <div class="sec-label">Диплом об образовании <span style="color:var(--gray);font-weight:400;text-transform:none;font-size:.85em">(обязательно)</span></div>
+      <div class="upload-area" id="ua-diploma" onclick="document.getElementById('f-diploma').click()">
+        <input type="file" id="f-diploma" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile('diploma',this)" style="display:none">
+        <div class="upload-icon">📄</div>
+        <p><strong>Диплом / Справка об образовании</strong></p>
+        <p>PDF, JPG, PNG · до 10 МБ</p>
+        <div class="file-list" id="fl-diploma"></div>
+      </div>
+
+      <hr class="divider">
+      <div class="sec-label">Сертификат ICU <span style="color:var(--gray);font-weight:400;text-transform:none;font-size:.85em">(при наличии)</span></div>
+      <div class="upload-area" id="ua-cert" onclick="document.getElementById('f-cert').click()">
+        <input type="file" id="f-cert" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile('cert',this)" style="display:none">
+        <div class="upload-icon">🏅</div>
+        <p><strong>Сертификат Professional / Master Coach ICU</strong></p>
+        <p>PDF, JPG, PNG · до 10 МБ</p>
+        <div class="file-list" id="fl-cert"></div>
+      </div>
+
+      <hr class="divider">
+      <div class="sec-label">Дополнительные документы <span style="color:var(--gray);font-weight:400;text-transform:none;font-size:.85em">(необязательно)</span></div>
+      <div class="upload-area" id="ua-extra" onclick="document.getElementById('f-extra').click()">
+        <input type="file" id="f-extra" accept=".pdf,.jpg,.jpeg,.png" multiple onchange="handleFile('extra',this)" style="display:none">
+        <div class="upload-icon">📎</div>
+        <p><strong>Другие сертификаты, удостоверения, дипломы</strong></p>
+        <p>Можно прикрепить несколько файлов · PDF, JPG, PNG</p>
+        <div class="file-list" id="fl-extra"></div>
+      </div>
+
+      <hr class="divider">
+      <div class="consent-box">
+        <label>
+          <input type="checkbox" id="consent">
+          <span>Я ознакомился(-ась) и даю <a onclick="openModal(event)"><strong>Согласие на сбор, обработку, хранение и использование персональных данных</strong></a> в соответствии с Законом РК № 94-V «О персональных данных и их защите». Мои данные будут включены в Реестр сертифицированных коучей ICU и могут быть переданы в ICU International для верификации статуса.</span>
+        </label>
+      </div>
+      <p style="font-size:.78rem;color:var(--gray);margin-top:8px;padding-left:4px">
+        Нажмите на ссылку выше, чтобы прочитать полный текст Согласия перед подписанием
+      </p>
+      <div class="field-err" id="consent-err" style="display:none;margin-top:8px">Необходимо дать согласие на обработку данных</div>
+
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="goBack(3)">← Назад</button>
+      <button class="btn-next" onclick="goNext(3)">Далее →</button>
+    </div>
+  </div>
+
+  <!-- ════ PANEL 4: Оплата ════ -->
+  <div class="panel" id="panel4">
+    <div class="panel-header">
+      <div class="panel-num">Шаг 4 из 4</div>
+      <h2>Оплата членского взноса</h2>
+      <p>Последний шаг — оплатите членский взнос и отправьте заявку координатору</p>
+    </div>
+    <div class="pay-panel">
+
+      <div class="amount-badge">
+        💳 Членский взнос ICU
+        <span>· годовой</span>
+      </div>
+
+      <div class="pay-options">
+
+        <!-- Kaspi -->
+        <div class="pay-card">
+          <div class="pay-icon">📱</div>
+          <h3>Оплата через Kaspi.kz</h3>
+          <p>Быстрая оплата через мобильное приложение Kaspi — сканируйте QR-код или перейдите по ссылке</p>
+          <a class="btn-kaspi" href="https://pay.kaspi.kz/pay/m0f4ppqx" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect width="22" height="22" rx="5" fill="white" fill-opacity=".2"/>
+              <path d="M4 4h6v6H4zM12 4h6v6h-6zM4 12h6v6H4z" fill="white"/>
+              <rect x="13" y="13" width="2" height="2" fill="white"/>
+              <rect x="16" y="13" width="2" height="2" fill="white"/>
+              <rect x="13" y="16" width="2" height="2" fill="white"/>
+              <rect x="16" y="16" width="2" height="2" fill="white"/>
+            </svg>
+            Оплатить через Kaspi QR
+          </a>
+          <div class="pay-note">После оплаты сохраните скриншот чека и отправьте координатору через WhatsApp</div>
+        </div>
+
+        <!-- WhatsApp coordinator -->
+        <div class="pay-card">
+          <div class="pay-icon">💬</div>
+          <h3>Отправить заявку координатору</h3>
+          <p>После заполнения формы и оплаты — нажмите кнопку, чтобы отправить ваши данные координатору ICU через WhatsApp</p>
+          <button class="btn-wa" id="waBtn" onclick="sendToWhatsApp()">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M10 0C4.477 0 0 4.477 0 10c0 1.76.46 3.41 1.27 4.84L0 20l5.3-1.39A9.96 9.96 0 0010 20c5.523 0 10-4.477 10-10S15.523 0 10 0zm5.25 14.12c-.22.62-1.3 1.18-1.79 1.22-.47.04-.92.17-3.08-.64-2.59-.98-4.24-3.64-4.37-3.81-.13-.17-1.05-1.4-1.05-2.67 0-1.27.67-1.9.91-2.15.24-.25.52-.31.69-.31.17 0 .35.001.5.008.16.007.38-.062.6.46.22.52.74 1.81.81 1.94.07.13.11.28.02.45-.09.17-.13.28-.26.43-.13.15-.27.33-.38.45-.13.13-.26.27-.11.53.15.26.67 1.1 1.44 1.78.99.88 1.83 1.15 2.09 1.28.26.13.41.11.56-.07.15-.18.63-.74.8-1 .17-.26.34-.21.57-.13.23.08 1.47.69 1.72.82.25.13.42.19.48.3.06.11.06.64-.16 1.26z" fill="white"/>
+            </svg>
+            Написать координатору ICU
+          </button>
+          <div class="pay-note">Координатор свяжется с вами в течение 1 рабочего дня и подтвердит вступление</div>
+        </div>
+
+      </div>
+
+      <button class="btn-submit-final" onclick="submitForm()">
+        ✓ Подать заявку на членство ICU
+      </button>
+
+    </div>
+    <div class="nav-row" style="justify-content:flex-start">
+      <button class="btn-back" onclick="goBack(4)">← Назад</button>
+    </div>
+  </div>
+
+  <!-- ════ SUCCESS ════ -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✓</div>
+    <h2>Заявка отправлена!</h2>
+    <p>Ваша карточка коуча принята. Координатор ICU свяжется с вами в WhatsApp в течение <strong>1 рабочего дня</strong> для подтверждения членства.</p>
+
+    <div class="next-steps">
+      <div class="next-step">
+        <div class="ns-num">1</div>
+        <div class="ns-text"><strong>Оплата</strong>Оплатите членский взнос через Kaspi QR и отправьте скриншот чека координатору</div>
+      </div>
+      <div class="next-step">
+        <div class="ns-num">2</div>
+        <div class="ns-text"><strong>Верификация</strong>Координатор проверит ваши документы и данные (1–3 рабочих дня)</div>
+      </div>
+      <div class="next-step">
+        <div class="ns-num">3</div>
+        <div class="ns-text"><strong>Сертификат</strong>Вы получите подтверждение и будете включены в официальный Реестр коучей ICU</div>
+      </div>
+    </div>
+
+    <a class="btn-kaspi" href="https://pay.kaspi.kz/pay/m0f4ppqx" target="_blank" rel="noopener" style="max-width:340px;margin:0 auto 12px;display:flex">
+      Оплатить взнос через Kaspi QR
+    </a>
+    <a class="btn-wa" href="https://wa.me/77776490977" target="_blank" rel="noopener" style="max-width:340px;margin:0 auto;display:flex">
+      Написать координатору ICU
+    </a>
+  </div>
+
+</div><!-- /card -->
+</main>
+
+<!-- ── Modal: Согласие на обработку ПД ── -->
+<div class="modal-overlay" id="consentModal" onclick="closeModalOutside(event)">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">Согласие на сбор, обработку, хранение и использование персональных данных</h3>
+        <p>Ассоциация коучей Казахстана «ICU» · БИН 210540020818</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="law-ref">
+        Составлено в соответствии с <strong>Законом Республики Казахстан от 21 мая 2013 года № 94-V «О персональных данных и их защите»</strong> и профессиональным стандартом «Коучинговая деятельность (коуч)» (Приказ МТ РК № 409, 22.12.2025)
+      </div>
+
+      <p>Я, <span class="field-blank" id="m-name"></span>, именуемый(-ая) далее — <strong>«Субъект персональных данных»</strong>, настоящим свободно, осознанно и в своём интересе предоставляю <strong>Общественному объединению «Ассоциация коучей Казахстана ICU»</strong> (БИН 210540020818, далее — <strong>«Оператор»</strong>) своё согласие на обработку нижеперечисленных персональных данных на следующих условиях.</p>
+
+      <h4>1. Перечень персональных данных</h4>
+      <ol>
+        <li>Фамилия, имя, отчество (при наличии);</li>
+        <li>Индивидуальный идентификационный номер (ИИН);</li>
+        <li>Сведения о документе, удостоверяющем личность;</li>
+        <li>Сведения об образовании (уровень, учебное заведение, специальность, квалификация);</li>
+        <li>Сведения о профессиональной квалификации в сфере коучинга (квалификация, уровень ОРК, наименование квалификационного органа);</li>
+        <li>Реквизиты сертификата коуча (номер, дата выдачи, дата окончания срока действия);</li>
+        <li>Количество часов обучения и практической деятельности;</li>
+        <li>Специализация и область профессиональной деятельности;</li>
+        <li>Контактные данные (телефон, e-mail, адрес);</li>
+        <li>Фотографическое изображение (при наличии и согласии);</li>
+        <li>Иные сведения, добровольно предоставленные в рамках членства в Ассоциации ICU.</li>
+      </ol>
+
+      <h4>2. Цели обработки</h4>
+      <ol>
+        <li>Ведение Реестра сертифицированных коучей ICU;</li>
+        <li>Подтверждение квалификации и статуса коуча в системе сертификации ICU;</li>
+        <li>Выдача, переоформление и аннулирование сертификатов;</li>
+        <li>Публикация сведений в открытом реестре (ФИО, квалификация, специализация, № сертификата, срок действия);</li>
+        <li>Исполнение требований профессионального стандарта (Приказ МТ РК № 409, 22.12.2025);</li>
+        <li>Организация профессиональных мероприятий, обучающих программ, аттестаций;</li>
+        <li>Направление информационных и уведомительных сообщений;</li>
+        <li>Составление статистической отчётности в обезличенной форме;</li>
+        <li>Исполнение требований законодательства РК.</li>
+      </ol>
+
+      <h4>3. Действия с персональными данными</h4>
+      <p>Оператор вправе совершать: сбор, запись, систематизацию, хранение, уточнение, использование, передачу уполномоченным третьим лицам, обезличивание, блокирование и уничтожение персональных данных.</p>
+
+      <h4>4. Третьи лица</h4>
+      <p>Данные могут быть переданы: International Coaching Union (ICU International) — для верификации в международном реестре; уполномоченным государственным органам РК — в случаях, предусмотренных законодательством; аккредитованным центрам оценки квалификации; IT-подрядчикам Оператора — исключительно для технического обеспечения. <strong>Передача иным лицам без отдельного согласия не допускается.</strong></p>
+
+      <h4>5. Срок хранения</h4>
+      <p>Согласие действует в течение всего срока членства в Ассоциации ICU, а также <strong>5 (пяти) лет</strong> после его прекращения. Данные из открытого реестра удаляются не позднее <strong>30 календарных дней</strong> с даты истечения сертификата или отзыва Согласия.</p>
+
+      <h4>6. Права субъекта персональных данных</h4>
+      <ol>
+        <li>Получать сведения об обработке своих персональных данных (ст. 21 Закона РК № 94-V);</li>
+        <li>Требовать уточнения, дополнения или уничтожения данных, если они неполны, устарели или недостоверны;</li>
+        <li>Отозвать Согласие в любой момент путём письменного заявления на <strong>icu.kz@gmail.com</strong> или через WhatsApp <strong>+7 777 649 09 77</strong>;</li>
+        <li>Обжаловать действия Оператора в уполномоченный орган по защите прав субъектов ПД или в суд.</li>
+      </ol>
+
+      <h4>7. Отзыв согласия</h4>
+      <p>Отзыв Согласия влечёт прекращение обработки данных в течение <strong>10 рабочих дней</strong> с момента получения заявления, за исключением случаев, когда обработка необходима для исполнения требований законодательства РК. Отзыв является основанием для исключения из открытого реестра коучей.</p>
+
+      <h4>8. Конфиденциальность и защита</h4>
+      <p>Оператор обеспечивает защиту персональных данных от несанкционированного доступа в соответствии с требованиями Закона РК № 94-V. Данные не передаются в иностранные государства без отдельного согласия, за исключением ICU International.</p>
+
+      <div class="law-ref" style="margin-top:16px">
+        Подписывая настоящее Согласие, Субъект персональных данных подтверждает, что действует свободно, осознанно и понимает правовые последствия. Согласие составлено в соответствии с законодательством Республики Казахстан.
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <p>Нажимая «Принимаю», вы подтверждаете, что ознакомились с полным текстом Согласия и выражаете своё добровольное согласие на обработку персональных данных</p>
+      <button class="btn-accept" onclick="acceptConsent()">✓ Принимаю</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Sticky WhatsApp ── -->
+<div class="sticky-help">
+  <div class="help-tooltip">Есть вопросы? Напишите координатору ICU — ответим быстро!</div>
+  <a class="help-btn wa" href="https://wa.me/77776490977" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M10 0C4.477 0 0 4.477 0 10c0 1.76.46 3.41 1.27 4.84L0 20l5.3-1.39A9.96 9.96 0 0010 20c5.523 0 10-4.477 10-10S15.523 0 10 0zm5.25 14.12c-.22.62-1.3 1.18-1.79 1.22-.47.04-.92.17-3.08-.64-2.59-.98-4.24-3.64-4.37-3.81-.13-.17-1.05-1.4-1.05-2.67 0-1.27.67-1.9.91-2.15.24-.25.52-.31.69-.31.17 0 .35.001.5.008.16.007.38-.062.6.46.22.52.74 1.81.81 1.94.07.13.11.28.02.45-.09.17-.13.28-.26.43-.13.15-.27.33-.38.45-.13.13-.26.27-.11.53.15.26.67 1.1 1.44 1.78.99.88 1.83 1.15 2.09 1.28.26.13.41.11.56-.07.15-.18.63-.74.8-1 .17-.26.34-.21.57-.13.23.08 1.47.69 1.72.82.25.13.42.19.48.3.06.11.06.64-.16 1.26z" fill="white"/>
+    </svg>
+    Вопросы? Напишите нам
+  </a>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────────
+let currentPanel = 1;
+const files = { diploma: [], cert: [], extra: [] };
+
+// ── Navigation ─────────────────────────────────────────────────────────────
+function showPanel(n) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const p = document.getElementById('panel' + n);
+  if (p) p.classList.add('active');
+
+  // Update steps bar
+  for (let i = 1; i <= 4; i++) {
+    const s = document.getElementById('s' + i);
+    if (!s) continue;
+    s.classList.remove('active','done');
+    if (i < n) s.classList.add('done');
+    else if (i === n) s.classList.add('active');
+  }
+  currentPanel = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goNext(from) {
+  if (!validate(from)) return;
+  showPanel(from + 1);
+}
+function goBack(from) {
+  showPanel(from - 1);
+}
+
+// ── Validation ─────────────────────────────────────────────────────────────
+function validate(panel) {
+  let ok = true;
+
+  if (panel === 1) {
+    ok = req('surname') & req('name') & reqEmail('email') & reqPhone('phone') & reqSelect('edu-level') && ok;
+  }
+  if (panel === 2) {
+    const qual = document.querySelector('input[name=qualification]:checked');
+    const qualErr = document.getElementById('qual-err');
+    if (!qual) {
+      qualErr.style.display = 'block';
+      ok = false;
+    } else {
+      qualErr.style.display = 'none';
+    }
+    ok = req('specialization') && ok;
+  }
+  if (panel === 3) {
+    const cb = document.getElementById('consent');
+    const ce = document.getElementById('consent-err');
+    if (!cb.checked) {
+      ce.style.display = 'block';
+      ok = false;
+    } else {
+      ce.style.display = 'none';
+    }
+  }
+  return ok;
+}
+
+function req(id) {
+  const el = document.getElementById(id);
+  const wrap = document.getElementById('f-' + id);
+  if (!el) return true;
+  const val = el.value.trim();
+  if (!val) {
+    if (wrap) wrap.classList.add('has-err');
+    el.classList.add('err');
+    return false;
+  }
+  if (wrap) wrap.classList.remove('has-err');
+  el.classList.remove('err');
+  return true;
+}
+
+function reqEmail(id) {
+  const el = document.getElementById(id);
+  const wrap = document.getElementById('f-' + id);
+  const val = el.value.trim();
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  if (!valid) {
+    if (wrap) wrap.classList.add('has-err');
+    el.classList.add('err');
+    return false;
+  }
+  if (wrap) wrap.classList.remove('has-err');
+  el.classList.remove('err');
+  return true;
+}
+
+function reqPhone(id) {
+  const el = document.getElementById(id);
+  const wrap = document.getElementById('f-' + id);
+  const val = el.value.replace(/\D/g,'');
+  if (val.length < 10) {
+    if (wrap) wrap.classList.add('has-err');
+    el.classList.add('err');
+    return false;
+  }
+  if (wrap) wrap.classList.remove('has-err');
+  el.classList.remove('err');
+  return true;
+}
+
+function reqSelect(id) {
+  const el = document.getElementById(id);
+  const wrap = document.getElementById('f-' + id);
+  if (!el.value) {
+    if (wrap) wrap.classList.add('has-err');
+    el.classList.add('err');
+    return false;
+  }
+  if (wrap) wrap.classList.remove('has-err');
+  el.classList.remove('err');
+  return true;
+}
+
+// Clear err on input
+document.querySelectorAll('input,select,textarea').forEach(el => {
+  el.addEventListener('input', () => {
+    el.classList.remove('err');
+    const wrap = el.closest('.field');
+    if (wrap) wrap.classList.remove('has-err');
+  });
+});
+
+// ── Qualification card selection ───────────────────────────────────────────
+function selectQual(radio) {
+  document.querySelectorAll('.qual-card').forEach(c => c.classList.remove('selected'));
+  radio.closest('.qual-card').classList.add('selected');
+  document.getElementById('qual-err').style.display = 'none';
+}
+
+// ── File uploads ───────────────────────────────────────────────────────────
+function handleFile(type, input) {
+  const newFiles = Array.from(input.files);
+  if (type !== 'extra') files[type] = newFiles;
+  else files[type] = [...files[type], ...newFiles];
+  renderFileList(type);
+  input.value = '';
+}
+
+function renderFileList(type) {
+  const list = document.getElementById('fl-' + type);
+  list.innerHTML = files[type].map((f,i) => `
+    <div class="file-item">
+      📄 ${f.name} <span style="color:var(--gray);font-size:.75rem">(${(f.size/1024).toFixed(0)} KB)</span>
+      <button onclick="removeFile('${type}',${i})" title="Удалить">✕</button>
+    </div>
+  `).join('');
+}
+
+function removeFile(type, idx) {
+  files[type].splice(idx, 1);
+  renderFileList(type);
+}
+
+// ── WhatsApp message ───────────────────────────────────────────────────────
+function buildMessage() {
+  const g = id => {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  };
+  const qual = document.querySelector('input[name=qualification]:checked');
+  const qualLabel = qual
+    ? (qual.value === 'master'
+        ? 'Master Coach ICU — 6 уровень ОРК'
+        : 'Professional Coach ICU — 5 уровень ОРК')
+    : '(не выбрано)';
+
+  const fullName = [g('surname'), g('name'), g('patronym')].filter(Boolean).join(' ');
+  const phone    = g('phone') ? '+7' + g('phone') : '—';
+  const certDate = g('cert-date') ? formatDate(g('cert-date')) : '—';
+
+  const divider = '━━━━━━━━━━━━━━━━━━━━';
+
+  const lines = [
+    '🟢 *ЗАЯВКА НА ЧЛЕНСТВО ICU*',
+    '_International Coaching Union Kazakhstan_',
+    divider,
+    '',
+    '👤 *ЛИЧНЫЕ ДАННЫЕ*',
+    `• ФИО: *${fullName || '—'}*`,
+    `• Телефон / WhatsApp: ${phone}`,
+    `• E-mail: ${g('email') || '—'}`,
+    `• Город: ${g('city') || '—'}`,
+    `• ИИН: ${g('iin') || '—'}`,
+    '',
+    '📚 *ОБРАЗОВАНИЕ*',
+    `• Уровень: ${g('edu-level') || '—'}`,
+    `• Специальность: ${g('edu-spec') || '—'}`,
+    '',
+    '🏆 *КВАЛИФИКАЦИЯ ICU*',
+    `• Уровень: *${qualLabel}*`,
+    `• Специализация: ${g('specialization') || '—'}`,
+    `• № сертификата: ${g('cert-num') || '—'}`,
+    `• Дата выдачи: ${certDate}`,
+    `• Часов обучения: ${g('hours-study') || '—'}`,
+    `• Часов практики: ${g('hours-practice') || '—'}`,
+  ];
+
+  if (g('about')) {
+    lines.push('', '📝 *О СЕБЕ*', g('about'));
+  }
+
+  lines.push(
+    '',
+    divider,
+    '✅ *Согласие на обработку персональных данных:* Дано',
+    `📅 Дата подачи: ${new Date().toLocaleDateString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric'})}`,
+    '',
+    '_Заявка подана через форму членства ICU_'
+  );
+
+  return encodeURIComponent(lines.join('\n'));
+}
+
+function formatDate(d) {
+  const [y, m, day] = d.split('-');
+  return `${day}.${m}.${y}`;
+}
+
+function sendToWhatsApp() {
+  const msg = buildMessage();
+  window.open('https://wa.me/77776490977?text=' + msg, '_blank');
+}
+
+// ── Modal ──────────────────────────────────────────────────────────────────
+function openModal(e) {
+  if (e) e.preventDefault();
+  // Pre-fill name from form
+  const sur = (document.getElementById('surname')||{}).value || '';
+  const nm  = (document.getElementById('name')||{}).value || '';
+  const pat = (document.getElementById('patronym')||{}).value || '';
+  const full = [sur, nm, pat].filter(Boolean).join(' ');
+  const el = document.getElementById('m-name');
+  if (el) el.textContent = full || '________________________________';
+  document.getElementById('consentModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('consentModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('consentModal')) closeModal();
+}
+
+function acceptConsent() {
+  document.getElementById('consent').checked = true;
+  document.getElementById('consent-err').style.display = 'none';
+  closeModal();
+}
+
+// ESC closes modal
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ── Final submit ───────────────────────────────────────────────────────────
+function submitForm() {
+  // Send to WhatsApp immediately
+  const msg = buildMessage();
+  window.open('https://wa.me/77776490977?text=' + msg, '_blank');
+
+  // Show success screen
+  document.getElementById('panel4').style.display = 'none';
+  document.getElementById('successScreen').style.display = 'block';
+  document.getElementById('successScreen').classList.add('active');
+
+  // Mark all steps done
+  for (let i = 1; i <= 4; i++) {
+    const s = document.getElementById('s' + i);
+    if (s) { s.classList.remove('active'); s.classList.add('done'); }
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
