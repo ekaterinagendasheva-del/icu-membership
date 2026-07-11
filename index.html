@@ -567,8 +567,59 @@ body{
 .info-text strong{display:block;font-size:.8rem;font-weight:600;color:var(--gold)}
 .info-text span{font-size:.78rem;color:rgba(255,255,255,.6)}
 
+/* ── Admin Panel ── */
+#adminOverlay{position:fixed;inset:0;z-index:9999;background:var(--navy-d);overflow-y:auto;font-family:'Inter',sans-serif}
+.admin-login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.admin-login-card{background:var(--white);border-radius:16px;padding:40px;width:100%;max-width:380px;text-align:center;box-shadow:var(--shadow)}
+.admin-login-card .al-icon{font-size:2.5rem;margin-bottom:16px}
+.admin-login-card h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--navy);margin-bottom:6px}
+.admin-login-card p{font-size:.85rem;color:var(--gray);margin-bottom:28px}
+.admin-login-card input{width:100%;padding:13px 16px;border:1.5px solid var(--gray-l);border-radius:10px;font-size:.95rem;color:var(--navy);background:var(--off);outline:none;margin-bottom:12px;font-family:'Inter',sans-serif;transition:.2s}
+.admin-login-card input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.12)}
+.al-err{font-size:.82rem;color:var(--error);margin-bottom:12px;display:none}
+.btn-admin-login{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold),var(--gold-l));border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:700;color:var(--navy-d);cursor:pointer;transition:.2s}
+.btn-admin-login:hover{transform:translateY(-1px)}
+.admin-dash{min-height:100vh;background:var(--off)}
+.admin-topbar{background:linear-gradient(135deg,var(--navy-d) 0%,var(--navy) 100%);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:10}
+.admin-topbar h1{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white)}
+.admin-topbar h1 em{color:var(--gold);font-style:normal}
+.admin-topbar-actions{display:flex;gap:10px;align-items:center}
+.btn-admin-out{padding:8px 16px;border-radius:8px;background:rgba(255,255,255,.12);border:none;color:var(--white);font-size:.82rem;font-family:'Inter',sans-serif;font-weight:500;cursor:pointer;transition:.2s}
+.btn-admin-out:hover{background:rgba(255,255,255,.22)}
+.admin-body{padding:28px;max-width:1100px;margin:0 auto}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stat-card{background:var(--white);border-radius:12px;padding:20px;text-align:center;box-shadow:0 2px 12px rgba(15,35,24,.08);border-top:3px solid transparent}
+.stat-card.all{border-color:var(--navy)}.stat-card.pending{border-color:var(--gold)}.stat-card.approved{border-color:var(--success)}.stat-card.paid{border-color:var(--accent)}.stat-card.rejected{border-color:var(--error)}
+.stat-num{font-size:2rem;font-weight:700;color:var(--navy)}.stat-label{font-size:.75rem;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+.admin-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.admin-search{flex:1;min-width:200px;padding:10px 14px;border:1.5px solid var(--gray-l);border-radius:8px;font-size:.9rem;color:var(--navy);background:var(--white);outline:none;font-family:'Inter',sans-serif;transition:.2s}
+.admin-search:focus{border-color:var(--gold)}
+.filter-btn{padding:9px 15px;border-radius:8px;border:1.5px solid var(--gray-l);background:var(--white);color:var(--gray);font-size:.8rem;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:.2s;white-space:nowrap}
+.filter-btn.active{border-color:var(--gold);background:var(--gold-bg);color:var(--navy)}
+.apps-table-wrap{overflow-x:auto}
+.apps-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(15,35,24,.08)}
+.apps-table th{background:linear-gradient(135deg,var(--navy),var(--navy-l));color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px;text-align:left;white-space:nowrap}
+.apps-table td{padding:12px 14px;font-size:.85rem;color:var(--navy);border-bottom:1px solid var(--gray-l);vertical-align:top}
+.apps-table tr:last-child td{border-bottom:none}
+.apps-table tr:hover td{background:var(--off)}
+.td-name{font-weight:600}.td-sub{font-size:.78rem;color:var(--gray)}
+.badge{display:inline-block;padding:3px 10px;border-radius:100px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.badge.pending{background:rgba(201,168,76,.18);color:var(--gold-d)}
+.badge.approved{background:rgba(22,163,74,.12);color:#15803D}
+.badge.paid{background:rgba(46,158,107,.12);color:var(--accent)}
+.badge.rejected{background:rgba(220,38,38,.1);color:#B91C1C}
+.status-sel{border:1px solid var(--gray-l);border-radius:6px;padding:4px 8px;font-size:.78rem;color:var(--navy);background:var(--off);cursor:pointer;font-family:'Inter',sans-serif;outline:none}
+.status-sel:focus{border-color:var(--gold)}
+.btn-del{background:none;border:none;cursor:pointer;color:var(--error);font-size:1rem;padding:2px 6px;opacity:.4;transition:.2s}
+.btn-del:hover{opacity:1}
+.empty-apps{text-align:center;padding:60px 20px;color:var(--gray)}
+.empty-apps .ei{font-size:3rem;margin-bottom:12px}
+
 /* ── Responsive ── */
 @media(max-width:640px){
+  .admin-stats{grid-template-columns:1fr 1fr}
+  .admin-body{padding:16px}
+
   .panel-body,.panel-header,.nav-row,.pay-panel{padding-left:20px;padding-right:20px}
   .field-group.cols2,.field-group.cols3{grid-template-columns:1fr}
   .qual-grid{grid-template-columns:1fr}
@@ -1060,6 +1111,67 @@ body{
   </div>
 </div>
 
+<!-- ── ADMIN OVERLAY ── -->
+<div id="adminOverlay" style="display:none">
+
+  <!-- Login -->
+  <div id="adminLoginWrap" class="admin-login-wrap">
+    <div class="admin-login-card">
+      <div class="al-icon">🔐</div>
+      <h2>Панель администратора</h2>
+      <p>ICU · Доступ только для координаторов</p>
+      <input type="password" id="adminPassInput" placeholder="Введите пароль" onkeydown="if(event.key==='Enter')adminDoLogin()">
+      <div class="al-err" id="alErr">Неверный пароль</div>
+      <button class="btn-admin-login" onclick="adminDoLogin()">Войти →</button>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="adminDash" class="admin-dash" style="display:none">
+    <div class="admin-topbar">
+      <h1>ICU <em>Admin</em> — Панель координатора</h1>
+      <div class="admin-topbar-actions">
+        <button class="btn-admin-out" onclick="adminExportCSV()">⬇ Экспорт CSV</button>
+        <button class="btn-admin-out" onclick="adminLogout()">✕ Выйти</button>
+      </div>
+    </div>
+    <div class="admin-body">
+
+      <div class="admin-stats">
+        <div class="stat-card all"><div class="stat-num" id="st-all">0</div><div class="stat-label">Всего заявок</div></div>
+        <div class="stat-card pending"><div class="stat-num" id="st-pending">0</div><div class="stat-label">Ожидание</div></div>
+        <div class="stat-card approved"><div class="stat-num" id="st-approved">0</div><div class="stat-label">Одобрено</div></div>
+        <div class="stat-card paid"><div class="stat-num" id="st-paid">0</div><div class="stat-label">Оплачено</div></div>
+      </div>
+
+      <div class="admin-toolbar">
+        <input type="search" class="admin-search" id="adminSearch" placeholder="Поиск по имени, email, телефону…" oninput="adminRender()">
+        <button class="filter-btn active" onclick="adminFilter('all',this)">Все</button>
+        <button class="filter-btn" onclick="adminFilter('pending',this)">Ожидание</button>
+        <button class="filter-btn" onclick="adminFilter('approved',this)">Одобрено</button>
+        <button class="filter-btn" onclick="adminFilter('paid',this)">Оплачено</button>
+        <button class="filter-btn" onclick="adminFilter('rejected',this)">Отклонено</button>
+      </div>
+
+      <div class="apps-table-wrap">
+        <table class="apps-table">
+          <thead>
+            <tr>
+              <th>ФИО</th>
+              <th>Контакты</th>
+              <th>Квалификация / Специализация</th>
+              <th>Дата подачи</th>
+              <th>Статус</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="appsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── Sticky WhatsApp ── -->
 <div class="sticky-help">
   <div class="help-tooltip">Есть вопросы? Напишите координатору ICU — ответим быстро!</div>
@@ -1336,7 +1448,32 @@ document.addEventListener('keydown', e => {
 
 // ── Final submit ───────────────────────────────────────────────────────────
 function submitForm() {
-  // Send to WhatsApp immediately
+  const g = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  const qual = document.querySelector('input[name=qualification]:checked');
+
+  // Save to localStorage for admin panel
+  const apps = JSON.parse(localStorage.getItem('icu_applications') || '[]');
+  apps.push({
+    id: Date.now(),
+    status: 'pending',
+    fullName: [g('surname'), g('name'), g('patronym')].filter(Boolean).join(' '),
+    phone: g('phone'),
+    email: g('email'),
+    city: g('city'),
+    iin: g('iin'),
+    eduLevel: g('edu-level'),
+    eduSpec: g('edu-spec'),
+    qualification: qual ? qual.value : '',
+    specialization: g('specialization'),
+    certNum: g('cert-num'),
+    hoursStudy: g('hours-study'),
+    hoursPractice: g('hours-practice'),
+    about: g('about'),
+    dateStr: new Date().toLocaleDateString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric'})
+  });
+  localStorage.setItem('icu_applications', JSON.stringify(apps));
+
+  // Send to WhatsApp
   const msg = buildMessage();
   window.open('https://wa.me/77776490977?text=' + msg, '_blank');
 
@@ -1345,13 +1482,138 @@ function submitForm() {
   document.getElementById('successScreen').style.display = 'block';
   document.getElementById('successScreen').classList.add('active');
 
-  // Mark all steps done
   for (let i = 1; i <= 4; i++) {
     const s = document.getElementById('s' + i);
     if (s) { s.classList.remove('active'); s.classList.add('done'); }
   }
-
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Admin ───────────────────────────────────────────────────────────────────
+const ADMIN_PASS = 'ICU2025';
+let adminFilter_ = 'all';
+
+// Access: 5 rapid clicks on hero badge, Ctrl+Shift+A, or URL #admin
+(function(){
+  let clicks = 0, t;
+  document.querySelector('.hero-badge').addEventListener('click', () => {
+    clicks++; clearTimeout(t);
+    t = setTimeout(() => { clicks = 0; }, 700);
+    if (clicks >= 5) { clicks = 0; adminOpen(); }
+  });
+})();
+if (window.location.hash === '#admin') adminOpen();
+document.addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && e.key === 'A') adminOpen(); });
+
+function adminOpen() {
+  document.getElementById('adminOverlay').style.display = 'block';
+  setTimeout(() => document.getElementById('adminPassInput').focus(), 50);
+}
+
+function adminDoLogin() {
+  if (document.getElementById('adminPassInput').value === ADMIN_PASS) {
+    document.getElementById('adminLoginWrap').style.display = 'none';
+    document.getElementById('adminDash').style.display = 'block';
+    adminRender();
+  } else {
+    document.getElementById('alErr').style.display = 'block';
+    document.getElementById('adminPassInput').value = '';
+    document.getElementById('adminPassInput').focus();
+  }
+}
+
+function adminLogout() {
+  document.getElementById('adminOverlay').style.display = 'none';
+  document.getElementById('adminLoginWrap').style.display = 'flex';
+  document.getElementById('adminDash').style.display = 'none';
+  document.getElementById('adminPassInput').value = '';
+  document.getElementById('alErr').style.display = 'none';
+  if (window.location.hash === '#admin') history.replaceState(null, '', location.pathname);
+}
+
+function getApps() { return JSON.parse(localStorage.getItem('icu_applications') || '[]'); }
+function saveApps(a) { localStorage.setItem('icu_applications', JSON.stringify(a)); }
+
+function adminFilter(f, btn) {
+  adminFilter_ = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  adminRender();
+}
+
+function adminRender() {
+  const apps = getApps();
+  const q = (document.getElementById('adminSearch').value || '').toLowerCase();
+
+  const filtered = apps.filter(a => {
+    const mf = adminFilter_ === 'all' || a.status === adminFilter_;
+    const ms = !q || [a.fullName, a.email, a.phone, a.specialization, a.city].join(' ').toLowerCase().includes(q);
+    return mf && ms;
+  });
+
+  document.getElementById('st-all').textContent     = apps.length;
+  document.getElementById('st-pending').textContent  = apps.filter(a => a.status === 'pending').length;
+  document.getElementById('st-approved').textContent = apps.filter(a => a.status === 'approved').length;
+  document.getElementById('st-paid').textContent     = apps.filter(a => a.status === 'paid').length;
+
+  const tbody = document.getElementById('appsTbody');
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty-apps"><div class="ei">📭</div><p>Заявок не найдено</p></div></td></tr>`;
+    return;
+  }
+
+  const SL = {pending:'Ожидание', approved:'Одобрено', paid:'Оплачено', rejected:'Отклонено'};
+  tbody.innerHTML = filtered.map(a => `
+    <tr>
+      <td>
+        <div class="td-name">${a.fullName || '—'}</div>
+        <div class="td-sub">${a.city || ''}</div>
+      </td>
+      <td>
+        <div>${a.phone ? '+7' + a.phone : '—'}</div>
+        <div class="td-sub">${a.email || '—'}</div>
+      </td>
+      <td>
+        <div>${a.qualification === 'master' ? '🏆 Master Coach ICU' : '🏅 Professional Coach ICU'}</div>
+        <div class="td-sub">${a.specialization || '—'}</div>
+      </td>
+      <td class="td-sub">${a.dateStr || '—'}</td>
+      <td>
+        <select class="status-sel" onchange="adminSetStatus(${a.id},this.value)">
+          ${['pending','approved','paid','rejected'].map(s => `<option value="${s}"${a.status===s?' selected':''}>${SL[s]}</option>`).join('')}
+        </select>
+      </td>
+      <td><button class="btn-del" onclick="adminDelete(${a.id})" title="Удалить">✕</button></td>
+    </tr>
+  `).join('');
+}
+
+function adminSetStatus(id, status) {
+  const apps = getApps();
+  const i = apps.findIndex(a => a.id === id);
+  if (i >= 0) { apps[i].status = status; saveApps(apps); adminRender(); }
+}
+
+function adminDelete(id) {
+  if (!confirm('Удалить заявку?')) return;
+  saveApps(getApps().filter(a => a.id !== id));
+  adminRender();
+}
+
+function adminExportCSV() {
+  const apps = getApps();
+  if (!apps.length) { alert('Нет заявок для экспорта'); return; }
+  const H = ['ФИО','Телефон','Email','Город','ИИН','Образование','Специальность','Квалификация','Специализация','№ Сертификата','Часов обучения','Часов практики','Дата подачи','Статус'];
+  const rows = apps.map(a => [
+    a.fullName, a.phone ? '+7'+a.phone : '', a.email, a.city, a.iin,
+    a.eduLevel, a.eduSpec,
+    a.qualification === 'master' ? 'Master Coach ICU' : 'Professional Coach ICU',
+    a.specialization, a.certNum, a.hoursStudy, a.hoursPractice, a.dateStr, a.status
+  ].map(v => `"${(v||'').toString().replace(/"/g,'""')}"`));
+  const csv = [H.join(','), ...rows.map(r => r.join(','))].join('\n');
+  const url = URL.createObjectURL(new Blob(['﻿'+csv], {type:'text/csv;charset=utf-8'}));
+  Object.assign(document.createElement('a'), {href:url, download:`ICU_members_${new Date().toISOString().slice(0,10)}.csv`}).click();
+  URL.revokeObjectURL(url);
 }
 </script>
 </body>
