@@ -895,6 +895,7 @@ body{
         <p>PDF, JPG, PNG · до 10 МБ</p>
         <div class="file-list" id="fl-diploma"></div>
       </div>
+      <div class="field-err" id="diploma-err" style="display:none;margin-top:8px">Прикрепите диплом об образовании</div>
 
       <hr class="divider">
       <div class="sec-label">Сертификат ICU <span style="color:var(--gray);font-weight:400;text-transform:none;font-size:.85em">(при наличии)</span></div>
@@ -945,7 +946,7 @@ body{
     <div class="pay-panel">
 
       <div class="amount-badge">
-        💳 Членский взнос ICU
+        💳 Членский взнос ICU — 100 €
         <span>· годовой</span>
       </div>
 
@@ -955,7 +956,7 @@ body{
         <div class="pay-card">
           <div class="pay-icon">📱</div>
           <h3>Оплата через Kaspi.kz</h3>
-          <p>Быстрая оплата через мобильное приложение Kaspi — сканируйте QR-код или перейдите по ссылке</p>
+          <p>Сумма взноса — <strong>100 €</strong> (оплата в тенге по текущему курсу). Быстрая оплата через приложение Kaspi — сканируйте QR-код или перейдите по ссылке</p>
           <a class="btn-kaspi" href="https://pay.kaspi.kz/pay/m0f4ppqx" target="_blank" rel="noopener">
             <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
               <rect width="22" height="22" rx="5" fill="white" fill-opacity=".2"/>
@@ -967,26 +968,29 @@ body{
             </svg>
             Оплатить через Kaspi QR
           </a>
-          <div class="pay-note">После оплаты сохраните скриншот чека и отправьте координатору через WhatsApp</div>
+          <div class="pay-note">После оплаты сохраните скриншот чека и прикрепите его ниже</div>
         </div>
 
-        <!-- WhatsApp coordinator -->
+        <!-- Receipt upload -->
         <div class="pay-card">
-          <div class="pay-icon">💬</div>
-          <h3>Отправить заявку координатору</h3>
-          <p>После заполнения формы и оплаты — нажмите кнопку, чтобы отправить ваши данные координатору ICU через WhatsApp</p>
-          <button class="btn-wa" id="waBtn" onclick="sendToWhatsApp()">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M10 0C4.477 0 0 4.477 0 10c0 1.76.46 3.41 1.27 4.84L0 20l5.3-1.39A9.96 9.96 0 0010 20c5.523 0 10-4.477 10-10S15.523 0 10 0zm5.25 14.12c-.22.62-1.3 1.18-1.79 1.22-.47.04-.92.17-3.08-.64-2.59-.98-4.24-3.64-4.37-3.81-.13-.17-1.05-1.4-1.05-2.67 0-1.27.67-1.9.91-2.15.24-.25.52-.31.69-.31.17 0 .35.001.5.008.16.007.38-.062.6.46.22.52.74 1.81.81 1.94.07.13.11.28.02.45-.09.17-.13.28-.26.43-.13.15-.27.33-.38.45-.13.13-.26.27-.11.53.15.26.67 1.1 1.44 1.78.99.88 1.83 1.15 2.09 1.28.26.13.41.11.56-.07.15-.18.63-.74.8-1 .17-.26.34-.21.57-.13.23.08 1.47.69 1.72.82.25.13.42.19.48.3.06.11.06.64-.16 1.26z" fill="white"/>
-            </svg>
-            Написать координатору ICU
-          </button>
-          <div class="pay-note">Координатор свяжется с вами в течение 1 рабочего дня и подтвердит вступление</div>
+          <div class="pay-icon">🧾</div>
+          <h3>Чек об оплате <span class="req">*</span></h3>
+          <p>После оплаты сделайте скриншот чека в Kaspi и прикрепите его сюда</p>
+          <div class="upload-area" id="ua-receipt" onclick="document.getElementById('f-receipt').click()" style="margin:0">
+            <input type="file" id="f-receipt" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile('receipt',this)" style="display:none">
+            <div class="upload-icon">📎</div>
+            <p><strong>Прикрепить чек</strong></p>
+            <p>PDF, JPG, PNG · до 10 МБ</p>
+            <div class="file-list" id="fl-receipt"></div>
+          </div>
+          <div class="field-err" id="receipt-err" style="display:none;margin-top:8px">Прикрепите чек об оплате</div>
         </div>
 
       </div>
 
-      <button class="btn-submit-final" onclick="submitForm()">
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <div class="field-err" id="submit-err" style="display:none;margin:12px 0 0;text-align:left"></div>
+      <button class="btn-submit-final" id="submitBtn" onclick="submitForm()">
         ✓ Подать заявку на членство ICU
       </button>
 
@@ -999,13 +1003,17 @@ body{
   <!-- ════ SUCCESS ════ -->
   <div class="success-screen" id="successScreen">
     <div class="success-icon">✓</div>
-    <h2>Заявка отправлена!</h2>
-    <p>Ваша карточка коуча принята. Координатор ICU свяжется с вами в WhatsApp в течение <strong>1 рабочего дня</strong> для подтверждения членства.</p>
+    <h2 id="successTitle">Заявка отправлена!</h2>
+    <p id="successLead">Ваша карточка коуча и документы получены. Координатор ICU свяжется с вами в WhatsApp в течение <strong>1 рабочего дня</strong> для подтверждения членства.</p>
+    <p id="successHint" style="margin-top:12px">Чтобы ускорить проверку, отправьте координатору копию заявки в WhatsApp:</p>
+    <a class="btn-wa" id="waSendBtn" href="https://wa.me/77476259555" target="_blank" rel="noopener" style="max-width:340px;margin:16px auto 24px;display:flex">
+      Отправить заявку в WhatsApp
+    </a>
 
     <div class="next-steps">
       <div class="next-step">
         <div class="ns-num">1</div>
-        <div class="ns-text"><strong>Оплата</strong>Оплатите членский взнос через Kaspi QR и отправьте скриншот чека координатору</div>
+        <div class="ns-text"><strong>Оплата</strong><span id="successPay">Чек об оплате получен вместе с заявкой — координатор сверит его с поступлением</span></div>
       </div>
       <div class="next-step">
         <div class="ns-num">2</div>
@@ -1017,11 +1025,8 @@ body{
       </div>
     </div>
 
-    <a class="btn-kaspi" href="https://pay.kaspi.kz/pay/m0f4ppqx" target="_blank" rel="noopener" style="max-width:340px;margin:0 auto 12px;display:flex">
-      Оплатить взнос через Kaspi QR
-    </a>
-    <a class="btn-wa" href="https://wa.me/77776490977" target="_blank" rel="noopener" style="max-width:340px;margin:0 auto;display:flex">
-      Написать координатору ICU
+    <a class="btn-wa" href="https://wa.me/77476259555" target="_blank" rel="noopener" style="max-width:340px;margin:0 auto;display:flex;background:none;color:var(--navy);box-shadow:none;border:1.5px solid var(--gray-l)">
+      Задать вопрос координатору
     </a>
   </div>
 
@@ -1088,7 +1093,7 @@ body{
       <ol>
         <li>Получать сведения об обработке своих персональных данных (ст. 21 Закона РК № 94-V);</li>
         <li>Требовать уточнения, дополнения или уничтожения данных, если они неполны, устарели или недостоверны;</li>
-        <li>Отозвать Согласие в любой момент путём письменного заявления на <strong>icu.kz@gmail.com</strong> или через WhatsApp <strong>+7 777 649 09 77</strong>;</li>
+        <li>Отозвать Согласие в любой момент путём письменного заявления на <strong>icu.kz@gmail.com</strong> или через WhatsApp <strong>+7 747 625 95 55</strong>;</li>
         <li>Обжаловать действия Оператора в уполномоченный орган по защите прав субъектов ПД или в суд.</li>
       </ol>
 
@@ -1175,7 +1180,7 @@ body{
 <!-- ── Sticky WhatsApp ── -->
 <div class="sticky-help">
   <div class="help-tooltip">Есть вопросы? Напишите координатору ICU — ответим быстро!</div>
-  <a class="help-btn wa" href="https://wa.me/77776490977" target="_blank" rel="noopener">
+  <a class="help-btn wa" href="https://wa.me/77476259555" target="_blank" rel="noopener">
     <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
       <path fill-rule="evenodd" clip-rule="evenodd" d="M10 0C4.477 0 0 4.477 0 10c0 1.76.46 3.41 1.27 4.84L0 20l5.3-1.39A9.96 9.96 0 0010 20c5.523 0 10-4.477 10-10S15.523 0 10 0zm5.25 14.12c-.22.62-1.3 1.18-1.79 1.22-.47.04-.92.17-3.08-.64-2.59-.98-4.24-3.64-4.37-3.81-.13-.17-1.05-1.4-1.05-2.67 0-1.27.67-1.9.91-2.15.24-.25.52-.31.69-.31.17 0 .35.001.5.008.16.007.38-.062.6.46.22.52.74 1.81.81 1.94.07.13.11.28.02.45-.09.17-.13.28-.26.43-.13.15-.27.33-.38.45-.13.13-.26.27-.11.53.15.26.67 1.1 1.44 1.78.99.88 1.83 1.15 2.09 1.28.26.13.41.11.56-.07.15-.18.63-.74.8-1 .17-.26.34-.21.57-.13.23.08 1.47.69 1.72.82.25.13.42.19.48.3.06.11.06.64-.16 1.26z" fill="white"/>
     </svg>
@@ -1186,7 +1191,12 @@ body{
 <script>
 // ── State ──────────────────────────────────────────────────────────────────
 let currentPanel = 1;
-const files = { diploma: [], cert: [], extra: [] };
+const files = { diploma: [], cert: [], extra: [], receipt: [] };
+
+// Адрес веб-приложения Google Apps Script (см. apps-script/README.md)
+const SUBMIT_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
+const MAX_FILE_MB = 10;
+const WA_NUMBER = '77476259555';
 
 // ── Navigation ─────────────────────────────────────────────────────────────
 function showPanel(n) {
@@ -1233,6 +1243,9 @@ function validate(panel) {
     ok = req('specialization') && ok;
   }
   if (panel === 3) {
+    const de = document.getElementById('diploma-err');
+    if (!files.diploma.length) { de.style.display = 'block'; ok = false; }
+    else de.style.display = 'none';
     const cb = document.getElementById('consent');
     const ce = document.getElementById('consent-err');
     if (!cb.checked) {
@@ -1320,7 +1333,11 @@ function selectQual(radio) {
 
 // ── File uploads ───────────────────────────────────────────────────────────
 function handleFile(type, input) {
-  const newFiles = Array.from(input.files);
+  const all = Array.from(input.files);
+  const tooBig = all.filter(f => f.size > MAX_FILE_MB * 1024 * 1024);
+  if (tooBig.length) alertInline(type, 'Файл больше ' + MAX_FILE_MB + ' МБ: ' + tooBig.map(f => f.name).join(', '));
+  const newFiles = all.filter(f => f.size <= MAX_FILE_MB * 1024 * 1024);
+  if (newFiles.length) { const e = document.getElementById(type + '-err'); if (e) e.style.display = 'none'; }
   if (type !== 'extra') files[type] = newFiles;
   else files[type] = [...files[type], ...newFiles];
   renderFileList(type);
@@ -1335,6 +1352,14 @@ function renderFileList(type) {
       <button onclick="removeFile('${type}',${i})" title="Удалить">✕</button>
     </div>
   `).join('');
+}
+
+function alertInline(type, text) {
+  const list = document.getElementById('fl-' + type);
+  const d = document.createElement('div');
+  d.className = 'field-err'; d.style.display = 'block'; d.textContent = text;
+  list.parentNode.appendChild(d);
+  setTimeout(() => d.remove(), 6000);
 }
 
 function removeFile(type, idx) {
@@ -1407,10 +1432,6 @@ function formatDate(d) {
   return `${day}.${m}.${y}`;
 }
 
-function sendToWhatsApp() {
-  const msg = buildMessage();
-  window.open('https://wa.me/77776490977?text=' + msg, '_blank');
-}
 
 // ── Modal ──────────────────────────────────────────────────────────────────
 function openModal(e) {
@@ -1447,46 +1468,106 @@ document.addEventListener('keydown', e => {
 });
 
 // ── Final submit ───────────────────────────────────────────────────────────
-function submitForm() {
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1]);
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(file);
+  });
+}
+
+function collectData() {
   const g = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
   const qual = document.querySelector('input[name=qualification]:checked');
-
-  // Save to localStorage for admin panel
-  const apps = JSON.parse(localStorage.getItem('icu_applications') || '[]');
-  apps.push({
-    id: Date.now(),
-    status: 'pending',
+  return {
     fullName: [g('surname'), g('name'), g('patronym')].filter(Boolean).join(' '),
-    phone: g('phone'),
+    phone: g('phone') ? '+7' + g('phone') : '',
     email: g('email'),
     city: g('city'),
     iin: g('iin'),
     eduLevel: g('edu-level'),
     eduSpec: g('edu-spec'),
-    qualification: qual ? qual.value : '',
+    qualification: qual ? (qual.value === 'master' ? 'Master Coach ICU — 6 уровень ОРК' : 'Professional Coach ICU — 5 уровень ОРК') : '',
     specialization: g('specialization'),
     certNum: g('cert-num'),
+    certDate: g('cert-date') ? formatDate(g('cert-date')) : '',
     hoursStudy: g('hours-study'),
     hoursPractice: g('hours-practice'),
     about: g('about'),
-    dateStr: new Date().toLocaleDateString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric'})
-  });
-  localStorage.setItem('icu_applications', JSON.stringify(apps));
+    website: g('website'),
+  };
+}
 
-  // Send to WhatsApp
-  const msg = buildMessage();
-  window.open('https://wa.me/77776490977?text=' + msg, '_blank');
+let submitting = false;
+async function submitForm() {
+  if (submitting) return;
+  const errBox = document.getElementById('submit-err');
+  errBox.style.display = 'none';
 
-  // Show success screen
-  document.getElementById('panel4').style.display = 'none';
-  document.getElementById('successScreen').style.display = 'block';
-  document.getElementById('successScreen').classList.add('active');
-
-  for (let i = 1; i <= 4; i++) {
-    const s = document.getElementById('s' + i);
-    if (s) { s.classList.remove('active'); s.classList.add('done'); }
+  if (!files.receipt.length) {
+    document.getElementById('receipt-err').style.display = 'block';
+    document.getElementById('ua-receipt').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const btn = document.getElementById('submitBtn');
+  const btnText = btn.innerHTML;
+  submitting = true;
+  btn.disabled = true;
+  btn.innerHTML = '⏳ Отправляем заявку и документы…';
+
+  try {
+    const data = collectData();
+    data.files = [];
+    for (const kind of ['diploma', 'cert', 'extra', 'receipt']) {
+      for (const f of files[kind]) {
+        data.files.push({ kind, name: f.name, type: f.type, data: await fileToBase64(f) });
+      }
+    }
+
+    // Пока скрипт не подключён — заявка уходит только текстом в WhatsApp,
+    // документы коуч прикладывает в чате сам.
+    const online = /^https:\/\/script\.google\.com\//.test(SUBMIT_URL);
+    if (online) {
+      // text/plain — чтобы браузер не делал CORS-preflight к Google
+      const res = await fetch(SUBMIT_URL, { method: 'POST', body: JSON.stringify(data) });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || 'Ошибка сервера');
+    }
+
+    const docs = ['diploma', 'cert', 'extra', 'receipt']
+      .map(k => files[k].length ? `${k === 'receipt' ? 'чек' : k === 'diploma' ? 'диплом' : k === 'cert' ? 'сертификат' : 'доп. документы'}: ${files[k].length}` : '')
+      .filter(Boolean).join(', ');
+    const msg = decodeURIComponent(buildMessage()) + (online
+      ? `\n\n📎 Документы (${docs}) загружены на Google Диск ICU`
+      : `\n\n📎 Документы (${docs}) и чек об оплате прикладываю в этом чате`);
+    if (!online) {
+      document.getElementById('successLead').innerHTML = 'Остался последний шаг: нажмите кнопку ниже, отправьте заявку в WhatsApp и <strong>прикрепите в этом чате диплом, сертификат и чек об оплате</strong>. Координатор ICU свяжется с вами в течение <strong>1 рабочего дня</strong>.';
+      document.getElementById('successTitle').textContent = 'Почти готово!';
+      document.getElementById('successHint').style.display = 'none';
+      document.getElementById('successPay').textContent = 'Отправьте чек об оплате в WhatsApp вместе с заявкой — координатор сверит его с поступлением';
+    }
+    document.getElementById('waSendBtn').href = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent(msg);
+
+    document.getElementById('panel4').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    document.getElementById('successScreen').classList.add('active');
+    for (let i = 1; i <= 4; i++) {
+      const s = document.getElementById('s' + i);
+      if (s) { s.classList.remove('active'); s.classList.add('done'); }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (e) {
+    errBox.innerHTML = 'Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз. ' +
+      `Если ошибка повторяется, напишите координатору в <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener">WhatsApp</a>.`;
+    errBox.style.display = 'block';
+    console.error(e);
+  } finally {
+    submitting = false;
+    btn.disabled = false;
+    btn.innerHTML = btnText;
+  }
 }
 
 // ── Admin ───────────────────────────────────────────────────────────────────
